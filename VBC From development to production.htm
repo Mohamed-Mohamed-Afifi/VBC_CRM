@@ -18,13 +18,13 @@
 </head>
 <body>
 
-<h1>🔹 Create VBC and Display in Siebel as a New Tab</h1>
+<h1>Create VBC and Display in Siebel as a New Tab</h1>
 
 <p>This document explains — in clear and detailed steps — how to build a VBC (Virtual Business Component), connect it to a parent BC, and finally display it in the Siebel UI under a new tab.</p>
 
 <hr/>
 
-<h2>📌 Step 1 — Create New Siebel Project</h2>
+<h2>Step 1 — Create New Siebel Project</h2>
 <ul>
 <li>Name Example: <strong>VFCC Flex Project</strong></li>
 <li>This will contain all VBC + applets + views + screens.</li>
@@ -32,13 +32,13 @@
 
 <hr/>
 
-<h2>📌 Step 2 — Create Business Component (VBC)</h2>
+<h2>Step 2 — Create Business Component (VBC)</h2>
 <ul>
 <li><strong>Business Component Name:</strong> CUT Flex Retention (example)</li>
 <li><strong>Class:</strong> CSSBCVExtern</li>
 </ul>
 
-<h3>➡️ Business Component User Properties</h3>
+<h3>Business Component User Properties</h3>
 <table border="1" cellpadding="5">
 <tr><th>Property</th><th>Value</th></tr>
 <tr><td>Remote Source</td><td>External Data Source</td></tr>
@@ -46,8 +46,7 @@
 <tr><td>Service Parameters</td><td>Transport=EAI HTTP Transport; HTTPRequestURLTemplate=http://10.230.85.205:14460/CUSTOMERCARE/GetAdslUsage; HTTPRequestMethod=POST; HTTPSleepTime=70000; HTTPContentType=application/xml-dtd;</td></tr>
 </table>
 
-<h3>📌 Add Required Fields</h3>
-<p>Fields required in the request and response:</p>
+<h3>Add Required Fields</h3>
 <ul>
 <li>MSISDN</li>
 <li>FromDate</li>
@@ -55,7 +54,7 @@
 <li>Volume (output field)</li>
 </ul>
 
-<h3>🧠 Server Script (PreQuery)</h3>
+<h3>Server Script (PreQuery)</h3>
 <pre>
 function BusComp_PreQuery() {
     var app = TheApplication();
@@ -75,14 +74,14 @@ function BusComp_PreQuery() {
 
 <hr/>
 
-<h2>📌 Step 3 — Create Applet</h2>
+<h2>Step 3 — Create Applet</h2>
 <ul>
 <li><strong>Applet Name:</strong> VFCC Flex Retention</li>
 <li><strong>Business Component:</strong> CUT Flex Retention</li>
-<li><strong>Applet Type:</strong> CSSFrameList OR CSSFrame depending on UI</li>
+<li><strong>Applet Type:</strong> CSSFrameList OR CSSFrame</li>
 </ul>
 
-<h3>📌 Web Templates</h3>
+<h3>Web Templates</h3>
 <ul>
 <li>Base/EditList → Applet List (Base/EditList)</li>
 <li>For forms → VFCC Applet Form Grid Layout</li>
@@ -92,7 +91,7 @@ function BusComp_PreQuery() {
 
 <hr/>
 
-<h2>📌 Step 4 — Create Link</h2>
+<h2>Step 4 — Create Link</h2>
 <p>Example: Link between GSM (Parent) and Flex Retention VBC (Child)</p>
 <ul>
 <li>source Field: <strong>Name</strong></li>
@@ -101,70 +100,74 @@ function BusComp_PreQuery() {
 
 <hr/>
 
-<h2>📌 Step 5 — Configure Business Object</h2>
+<h2>Step 5 — Configure Business Object</h2>
 <ul>
 <li>Open: <strong>VFSFA Service Account</strong></li>
 <li>Add Components:</li>
 <ul>
-<li>Componet: CUT Flex Retention</li>
+<li>Component: CUT Flex Retention</li>
 <li>Link: CUT Service Sub Account/CUT Flex Retention (Linked)</li>
 </ul>
 </ul>
 
 <hr/>
 
-<h2>📌 Step 6 — Create View (This Will Show as a Tab)</h2>
+<h2>Step 6 — Create View (This Will Show as a Tab)</h2>
 <ul>
 <li><strong>View Name:</strong> Flex Retention View</li>
-<li><strong>View Web Template:</strong> View Detail (Parent with Pointer) OR (View 1 over 2)</li>
+<li><strong>View Web Template:</strong> View Detail (Parent with Pointer) OR View 1 over 2</li>
 <li>Add Applets:</li>
 <ul>
-<li>Parent Applet: GSM or Service Sub Accounts - identifer and Mode</li>
-<li>Child Applet: VFCC Flex Retention - identifer and Mode</li>
+<li>Parent Applet: GSM or Service Sub Accounts - Identifier and Mode</li>
+<li>Child Applet: VFCC Flex Retention - Identifier and Mode</li>
 </ul>
 </ul>
 
 <hr/>
 
-<h2>📌 Step 7 — Add View to Screen</h2>
+<h2>Step 7 — Add View to Screen</h2>
 <ul>
 <li>Screen: VFSFA Service Accounts Screen</li>
 <li>Category: Services</li>
-<li>Add Sequence: Example → 1,059,000,200</li>
+<li>Sequence Example: 1059000200</li>
 </ul>
 
 <hr/>
 
-<h2>🚀 Final Result</h2>
+<h2>Final Result</h2>
 <p>Now you will see a new Tab in the UI showing Flex Retention data retrieved dynamically from Tibco via VBC.</p>
 
 <hr/>
 
-<h2>🔍 Deliver Steps : will be delivered on last branch : example InT_Branch_11</h2>
+<h2>Deliver Steps</h2>
 <ul>
 <li>On WebTools</li>
-<li>On Last EX: InI_Branch_11</li>
-<li>Import your sIf objects</li>
-<li>Vesion</li>
-<li>submit</li>
+<li>Version</li>
+<li>Submit</li>
 <li>Deliver</li>
 </ul>
-<h2>🔍 Migration  : Will apply all changes of INT_branch on main (52 - 112)</h2>
 
-<h2>🔍 Production Steps</h2>
+<h2>Migration</h2>
+<p>Will apply all changes of INT_branch on main (52 - 112)</p>
+
+<h2>Production Steps</h2>
+<h3>First Way</h3>
 <ul>
-<h3>🔍 First Way</h2>
 <li>From 214</li>
-<li>Get All SIf object that will be modified</li>
-<li>Import sIf objects into new workspace from last branch</li>
-<li>apply your changes and Export or Add to Archive SIF</li>
-<li>Admin will make Package for production </li>
-<h3>🔍 Second Way</h2>
-<li>From 214</li>
-<li>Get All SIf object that will be modified</li>
-<li>use OneMerge Software to megre all changes from 214 and your updates sif</li>
-<li>Admin will make Package for production </li>
+<li>Get All SIF objects that will be modified</li>
+<li>Import SIF objects into new workspace</li>
+<li>Apply your changes and Export SIF</li>
+<li>Admin will make Package for production</li>
 </ul>
+
+<h3>Second Way</h3>
+<ul>
+<li>From 214</li>
+<li>Get All SIF objects that will be modified</li>
+<li>Use OneMerge Software to merge all changes</li>
+<li>Admin will make Package for production</li>
+</ul>
+
 <br><br>
 </body>
 </html>
